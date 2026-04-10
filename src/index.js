@@ -1,3 +1,14 @@
+// Para receber Input
+const { resolve } = require('dns');
+var readline = require('readline');
+var resp = "";
+
+var leitor = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+
 const players = {
     mario : {nome: "Mario", velocidade: 4, manobrabilidade:3,poder:3, pontos:0},
     bowser: {nome: "Bowser", velocidade: 5, manobrabilidade:2,poder:5,pontos:0},
@@ -111,7 +122,20 @@ function declareWinner(player1,player2){
     }
 }
 
+function perguntarResultado(pergunta){
+    return new Promise((resolve)=>{
+
+        leitor.question(pergunta, function(resposta){
+            resolve(resposta);
+        });
+    });
+}
 (async function main(){
+    const opcoes = ["mario","bowser","peach","luigi","donkey"];
+    const question1 = await perguntarResultado("Qual 1° Personagem você deseja escolher?\n1-Mario\n2-Bowser\n3-Peach\n4-Luigi\n5-Donkey Kong\nDigite sua opção:");
+    const player1 = players[opcoes[question1 - 1]];
+    const question2 = await perguntarResultado("Qual 2° Personagem você deseja escolher?\n1-Mario\n2-Bowser\n3-Peach\n4-Luigi\n5-Donkey Kong\nDigite sua opção:")
+    const player2 = players [opcoes[question2 -1]];
      console.log(
     `🏁🚨 Corrida entre ${player1.nome} e ${player2.nome} começando...\n`
   );
