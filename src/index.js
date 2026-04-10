@@ -134,7 +134,7 @@ function perguntarResultado(pergunta){
     const opcoes = ["mario","bowser","peach","luigi","donkey"];
     const question1 = await perguntarResultado("Qual 1° Personagem você deseja escolher?\n1-Mario\n2-Bowser\n3-Peach\n4-Luigi\n5-Donkey Kong\nDigite sua opção:");
     const player1 = players[opcoes[question1 - 1]];
-    const question2 = await perguntarResultado("Qual 2° Personagem você deseja escolher?\n1-Mario\n2-Bowser\n3-Peach\n4-Luigi\n5-Donkey Kong\nDigite sua opção:")
+    const question2 = await perguntarResultado("Qual 2° Personagem você deseja escolher?\nDigite sua opção:")
     const player2 = players [opcoes[question2 -1]];
      console.log(
     `🏁🚨 Corrida entre ${player1.nome} e ${player2.nome} começando...\n`
